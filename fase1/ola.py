@@ -1,7 +1,6 @@
 import os
 from dotenv import load_dotenv
 from google import genai
-from dotenv import find_dotenv, dotenv_values
 
 load_dotenv(override=True)
 chave = os.getenv("GEMINI_API_KEY", "")
@@ -13,4 +12,5 @@ resposta = client.models.generate_content(
     model="gemini-3.5-flash-lite",
     contents="Explique em duas frases o que é um token em LLMs.",
 )
+client.close()
 print (resposta.text)
